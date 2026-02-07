@@ -1,0 +1,9 @@
+flask
+flask-cors
+python-dotenv
+groq
+colorama
+reportlab
+python-docx
+beautifulsoup4
+markdown

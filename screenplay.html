@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Screenplay | Coffee-with-Cinema</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Outfit:wght@400;600;800&display=swap"
+        rel="stylesheet">
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <ion-icon name="film"
+                    style="color: var(--accent-purple); margin-right: 8px; vertical-align: bottom;"></ion-icon>
+                <span>CwC AI</span>
+            </div>
+            <ul class="nav-links">
+                <li class="nav-item"><a href="dashboard.html" class="nav-link"><ion-icon name="grid-outline"></ion-icon>
+                        Dashboard</a></li>
+                <li class="nav-item"><a href="story.html" class="nav-link"><ion-icon name="create-outline"></ion-icon>
+                        Story Input</a></li>
+                <li class="nav-item"><a href="screenplay.html" class="nav-link"><ion-icon
+                            name="document-text-outline"></ion-icon> Screenplay</a></li>
+                <li class="nav-item"><a href="characters.html" class="nav-link"><ion-icon
+                            name="people-outline"></ion-icon> Characters</a></li>
+                <li class="nav-item"><a href="sound.html" class="nav-link"><ion-icon
+                            name="musical-notes-outline"></ion-icon> Sound Design</a></li>
+                <li class="nav-item"><a href="shots.html" class="nav-link"><ion-icon name="videocam-outline"></ion-icon>
+                        Shot List</a></li>
+                <li class="nav-item"><a href="storyboard.html" class="nav-link"><ion-icon
+                            name="images-outline"></ion-icon> Storyboard</a></li>
+                <li class="nav-item"><a href="export.html" class="nav-link"><ion-icon
+                            name="download-outline"></ion-icon> Export</a></li>
+            </ul>
+            <div style="margin-top: auto; padding-top: 20px; border-top: 1px solid var(--glass-border);">
+                <div class="nav-link" style="cursor: pointer;"><ion-icon name="log-out-outline"></ion-icon> Logout</div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content slide-in">
+            <header class="page-header" style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <h1 class="page-title">Screenplay</h1>
+                    <p class="page-subtitle">Auto-formatted to industry standards.</p>
+                </div>
+            </header>
+
+            <!-- Screenplay Container -->
+            <div class="glass-panel"
+                style="padding: 40px; min-height: 500px; font-family: 'Courier New', Courier, monospace; background: rgba(255,255,255,0.02);">
+                <div id="screenplay-content"
+                    style="white-space: pre-wrap; line-height: 1.5; max-width: 800px; margin: 0 auto; color: #ddd;">
+                    <span style="color: var(--text-secondary);">Waiting for generation...</span>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>

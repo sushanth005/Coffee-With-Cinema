@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Coffee-with-Cinema</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Outfit:wght@400;600;800&display=swap"
+        rel="stylesheet">
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <ion-icon name="film"
+                    style="color: var(--accent-purple); margin-right: 8px; vertical-align: bottom;"></ion-icon>
+                <span>CwC AI</span>
+            </div>
+            <ul class="nav-links">
+                <li class="nav-item">
+                    <a href="dashboard.html" class="nav-link">
+                        <ion-icon name="grid-outline"></ion-icon> Dashboard
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="story.html" class="nav-link">
+                        <ion-icon name="create-outline"></ion-icon> Story Input
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="screenplay.html" class="nav-link">
+                        <ion-icon name="document-text-outline"></ion-icon> Screenplay
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="characters.html" class="nav-link">
+                        <ion-icon name="people-outline"></ion-icon> Characters
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="sound.html" class="nav-link">
+                        <ion-icon name="musical-notes-outline"></ion-icon> Sound Design
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="shots.html" class="nav-link">
+                        <ion-icon name="videocam-outline"></ion-icon> Shot List
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="storyboard.html" class="nav-link">
+                        <ion-icon name="images-outline"></ion-icon> Storyboard
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="export.html" class="nav-link">
+                        <ion-icon name="download-outline"></ion-icon> Export
+                    </a>
+                </li>
+            </ul>
+            <div style="margin-top: auto; padding-top: 20px; border-top: 1px solid var(--glass-border);">
+                <div class="nav-link" style="cursor: pointer;"><ion-icon name="log-out-outline"></ion-icon> Logout</div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content slide-in">
+            <header class="page-header">
+                <h1 class="page-title">Welcome back, <span id="user-name-display" class="text-gradient">Filmmaker</span>
+                </h1>
+                <p class="page-subtitle">Ready to create your next masterpiece?</p>
+            </header>
+
+            <div class="grid-container">
+                <div class="glass-panel feature-card" style="grid-column: span 2;">
+                    <h3><ion-icon name="flash" style="color: var(--accent-purple);"></ion-icon> Quick Actions</h3>
+                    <div style="display: flex; gap: 16px; margin-top: 20px;">
+                        <a href="story.html" class="btn-primary">New Project</a>
+                        <button class="btn-secondary">Open Recent</button>
+                    </div>
+                </div>
+
+                <div class="glass-panel feature-card">
+                    <h3>Recent Projects</h3>
+                    <ul style="list-style: none; margin-top: 16px;">
+                        <li
+                            style="padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.05); color: var(--text-secondary); display: flex; justify-content: space-between;">
+                            <span>The Last Rain</span>
+                            <span style="font-size: 0.8rem; opacity: 0.6;">2h ago</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="glass-panel" style="margin-top: 30px; padding: 30px; text-align: center;">
+                <h2 style="margin-bottom: 15px;">Start a New Story</h2>
+                <p
+                    style="margin-bottom: 25px; color: var(--text-secondary); max-width: 600px; margin-left: auto; margin-right: auto;">
+                    Use our AI engine to generate a full script, detailed character breakdowns, shot lists, and
+                    storyboards from a single paragraph.
+                </p>
+                <a href="story.html" class="btn-primary pulse-btn" style="display: inline-block;">Go to Story Input</a>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>

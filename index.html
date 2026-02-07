@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coffee-with-Cinema | AI Showrunner</title>
+
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Outfit:wght@400;600;700;800&family=Courier+Prime&display=swap"
+        rel="stylesheet">
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+</head>
+
+<body>
+
+    <!-- Hero -->
+    <section id="hero"
+        style="min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; position: relative;">
+        <div
+            style="position: absolute; width: 60vw; height: 60vh; background: radial-gradient(circle, rgba(176,38,255,0.15) 0%, rgba(0,0,0,0) 70%); top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: -1;">
+        </div>
+
+        <div class="container slide-in">
+            <div style="margin-bottom: 20px; display: inline-flex; align-items: center; gap: 10px; opacity: 0.8;">
+                <ion-icon name="film-outline" style="font-size: 1.5rem; color: var(--accent-purple);"></ion-icon>
+                <span
+                    style="letter-spacing: 2px; text-transform: uppercase; font-size: 0.9rem;">Coffee-with-Cinema</span>
+            </div>
+
+            <h1 style="font-size: clamp(3rem, 5vw, 5rem); line-height: 1.1; margin-bottom: 30px;">
+                Turn Thoughts into <br> <span class="text-gradient">Cinema Masterpieces</span>
+            </h1>
+
+            <p style="font-size: 1.25rem; color: var(--text-secondary); max-width: 600px; margin: 0 auto 50px;">
+                From Logline to Production Bible in seconds. Screenplay, Characters, Shot List, and Storyboards.
+            </p>
+
+            <button id="start-btn" class="btn-primary pulse-btn" style="padding: 18px 40px; font-size: 1.1rem;">
+                <ion-icon name="sparkles"></ion-icon> Start Generating
+            </button>
+        </div>
+    </section>
+
+    <!-- Sticky Nav -->
+    <nav id="sticky-nav" class="sticky-nav">
+        <div class="container">
+            <ul class="nav-list">
+                <li><a data-target="screenplay" class="nav-link active">Screenplay</a></li>
+                <li><a data-target="characters" class="nav-link">Characters</a></li>
+                <li><a data-target="sound" class="nav-link">Sound</a></li>
+                <li><a data-target="shots" class="nav-link">Shot List</a></li>
+                <li><a data-target="storyboard" class="nav-link">Storyboard</a></li>
+                <li><a data-target="budget" class="nav-link">Budget</a></li>
+                <li><a data-target="export" class="nav-link">Export</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- App Content -->
+    <div id="app-content" class="container" style="padding-bottom: 150px;">
+
+        <!-- Input Section -->
+        <section id="input-section" class="glass-panel slide-in" style="margin: 50px auto; max-width: 800px;">
+            <div style="text-align: center; margin-bottom: 30px;">
+                <h2>The Writers Room</h2>
+                <p style="color: var(--text-secondary);">Describe your vision.</p>
+            </div>
+
+            <div style="margin-bottom: 25px;">
+                <label for="story-input">Story Concept</label>
+                <textarea id="story-input" rows="5"
+                    placeholder="e.g. A noir detective story set in Tokyo 2050..."></textarea>
+            </div>
+
+            <div class="grid-2" style="margin-bottom: 30px;">
+                <div>
+                    <label>Genre</label>
+                    <select id="genre-select">
+                        <option value="Sci-Fi">Sci-Fi</option>
+                        <option value="Drama">Drama</option>
+                        <option value="Thriller">Thriller</option>
+                        <option value="Horror">Horror</option>
+                        <option value="Comedy">Comedy</option>
+                        <option value="Action">Action</option>
+                        <option value="Fantasy">Fantasy</option>
+                    </select>
+                </div>
+                <div>
+                    <label>Tone</label>
+                    <select id="tone-select">
+                        <option value="Serious">Serious & Gritty</option>
+                        <option value="Upbeat">Upbeat & Fun</option>
+                        <option value="Suspenseful">Suspenseful</option>
+                        <option value="Melancholic">Melancholic</option>
+                    </select>
+                </div>
+                <div>
+                    <label>Language</label>
+                    <select id="language-select">
+                        <option value="English">English</option>
+                        <option value="Spanish">Spanish</option>
+                        <option value="French">French</option>
+                        <option value="Japanese">Japanese</option>
+                    </select>
+                </div>
+                <div>
+                    <label>Format</label>
+                    <select id="duration-select">
+                        <option value="Short Film">Short Film</option>
+                        <option value="Teaser">Teaser</option>
+                        <option value="Feature Outline">Feature Outline</option>
+                        <option value="Full Length Movie">Full Length Movie</option>
+                    </select>
+                </div>
+            </div>
+
+            <button id="generate-btn" class="btn-primary" style="width: 100%;">
+                <ion-icon name="flash-outline"></ion-icon> Generate Magic
+            </button>
+
+            <!-- Loading Spinner -->
+            <div id="progress-container" style="display: none; margin-top: 30px;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 0.9rem;">
+                    <span id="progress-text" class="text-gradient">Initializing Neural Network...</span>
+                    <div class="spinner"
+                        style="width: 20px; height: 20px; border: 2px solid rgba(255,255,255,0.2); border-top-color: var(--accent-blue); border-radius: 50%; animation: spin 1s linear infinite;">
+                    </div>
+                </div>
+                <div class="progress-container">
+                    <div id="progress-bar" class="progress-bar" style="width: 0%;"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results (Hidden Initially) -->
+        <div id="results-container" style="display: none;">
+
+            <section id="screenplay" class="section">
+                <div class="glass-panel" style="border: 1px solid rgba(255, 255, 255, 0.1);">
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid rgba(255,255,255,0.1);">
+                        <h2 style="font-family: 'Courier Prime', monospace;">Screenplay.pdf</h2>
+                        <span style="font-size: 0.8rem; letter-spacing: 1px; color: var(--accent-blue);">AI
+                            GENERATED</span>
+                    </div>
+                    <div id="screenplay-content" class="screenplay-text"></div>
+                </div>
+            </section>
+
+            <section id="characters" class="section">
+                <h2 class="text-gradient" style="margin-bottom: 25px;">Casting & Profiles</h2>
+                <div id="characters-grid" class="grid-3"></div>
+            </section>
+
+            <section id="sound" class="section">
+                <h2 class="text-gradient" style="margin-bottom: 25px;">Soundscape</h2>
+                <div style="display:flex; gap:30px; flex-wrap:wrap;">
+                    <div style="flex:1; min-width:250px;">
+                        <p style="color:var(--text-secondary);">Audio engineering notes, ambient textures, and foley
+                            requirements.</p>
+                    </div>
+                    <div id="sound-grid" style="flex:2; display:flex; flex-direction:column; gap:15px;"></div>
+                </div>
+            </section>
+
+            <section id="shots" class="section">
+                <h2 class="text-gradient" style="margin-bottom: 25px;">Cinematography</h2>
+                <div class="glass-panel" style="overflow-x:auto;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width:15%">Size</th>
+                                <th style="width:15%">Angle</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody id="shot-list-body"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="storyboard" class="section">
+                <h2 class="text-gradient" style="margin-bottom: 25px;">Visual Boards</h2>
+                <div id="storyboard-grid" class="grid-3"></div>
+            </section>
+
+            <section id="budget" class="section">
+                <h2 class="text-gradient" style="margin-bottom: 25px;">Budget Estimate</h2>
+
+                <div class="glass-panel" style="margin-bottom: 25px; display:flex; gap:15px; align-items:flex-end;">
+                    <div style="flex:1;">
+                        <label for="budget-total-select">Total Budget</label>
+                        <select id="budget-total-select">
+                            <option value="50000">₹ 50,000</option>
+                            <option value="100000" selected>₹ 1,00,000</option>
+                            <option value="500000">₹ 5,00,000</option>
+                            <option value="1000000">₹ 10,00,000</option>
+                            <option value="custom">Custom Amount</option>
+                        </select>
+                    </div>
+                    <div id="custom-budget-container" style="flex:1; display:none;">
+                        <label>Custom Amount</label>
+                        <input type="number" id="custom-budget-input" placeholder="Enter amount">
+                    </div>
+                    <button id="generate-budget-btn" class="btn-primary" style="height:48px;">
+                        <ion-icon name="calculator-outline"></ion-icon> Generate Breakdown
+                    </button>
+                </div>
+
+                <div id="budget-results" style="display:none;">
+
+                    <div style="display:flex; flex-wrap:wrap; gap:30px; margin-bottom:30px;">
+                        <!-- Breakdown Table -->
+                        <div style="flex:2; min-width:300px;">
+                            <div id="budget-list" class="glass-panel"></div>
+                        </div>
+
+                        <!-- Visualization -->
+                        <div style="flex:1; min-width:250px; text-align:center;">
+                            <div class="glass-panel"
+                                style="height:100%; display:flex; flex-direction:column; justify-content:center; align-items:center;">
+                                <h3 style="margin-bottom:20px;">Distribution</h3>
+                                <div id="budget-chart"
+                                    style="width:200px; height:200px; border-radius:50%; background:conic-gradient(#444 0% 100%); margin-bottom:20px; box-shadow:0 0 20px rgba(0,0,0,0.5);">
+                                </div>
+                                <div id="budget-legend" style="text-align:left; font-size:0.8rem; color:#aaa;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <section id="export" class="section" style="text-align: center; margin-top: 50px;">
+                <div class="glass-panel" style="display: inline-block; padding: 40px 60px;">
+                    <ion-icon name="folder-open-outline"
+                        style="font-size: 3rem; color: var(--accent-purple); margin-bottom: 20px;"></ion-icon>
+                    <h2 style="margin-bottom: 10px;">Production Package</h2>
+
+                    <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; margin-top: 20px;">
+                        <button class="btn-primary download-btn" data-format="pdf">PDF</button>
+                        <button class="btn-secondary download-btn" data-format="docx">DOCX</button>
+                        <button class="btn-secondary download-btn" data-format="zip">ZIP</button>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+    </div>
+
+    <!-- Modal -->
+    <div id="image-modal" class="modal-overlay">
+        <div class="glass-panel" style="max-width: 90vw; text-align: center; padding: 20px;">
+            <img id="modal-img" src="" style="max-height: 75vh; border-radius: 6px;">
+            <p id="modal-desc" style="margin-top: 15px; color: #fff;"></p>
+            <button id="modal-close-btn" class="btn-secondary" style="margin-top: 15px;">Close</button>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>
